@@ -285,3 +285,11 @@
 :root{--store-ink:#102137;--store-paper:#f3f5f7;--store-white:#fff;--store-muted:#5b6876;--store-line:#d3dce4;--store-accent:#e7b955;--store-wine:#204d72}
 .store-topline{background:#102137}.store-product-tag{background:#102137}.store-filter[aria-pressed=true]{background:#102137}.store-ship-note{background:#e9eef2}.shop-hero-cta{background:#e7b955;color:#102137}.shop-hero-progress{background:#e7b955}.store-editorial-copy .store-button{background:#e7b955;color:#102137;border-color:#e7b955}
 .sport-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.sport-guide article{padding:22px;background:#e9eef2;border-top:2px solid #e7b955}.sport-guide b{font:10px var(--store-mono);letter-spacing:.1em}.sport-guide p{margin:10px 0 0;color:var(--store-muted);font-size:13px}@media(max-width:700px){.sport-guide{grid-template-columns:1fr}}
+/* Stronger, clearer campaign imagery: avoid the washed-out muted treatment. */
+.shop-hero-slide img{filter:saturate(1.24) contrast(1.08) brightness(1.12)}
+.shop-hero-shade{background:linear-gradient(90deg,rgba(16,33,55,.66) 0%,rgba(16,33,55,.43) 36%,rgba(16,33,55,.04) 76%),linear-gradient(0deg,rgba(16,33,55,.18),transparent 48%)}
+.store-product-image img{filter:saturate(1.16) contrast(1.06) brightness(1.05)}
+.store-product-card:hover .store-product-image img{filter:saturate(1.28) contrast(1.08) brightness(1.08)}
+.card-img img,.fl img,.size-carousel-slide img,.store-editorial img{filter:saturate(1.15) contrast(1.05) brightness(1.04)}
+@media(max-width:760px){.shop-hero-shade{background:linear-gradient(90deg,rgba(16,33,55,.63),rgba(16,33,55,.14)),linear-gradient(0deg,rgba(16,33,55,.25),transparent 60%)}}
+
