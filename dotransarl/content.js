@@ -1,27 +1,22 @@
 window.SITE_CONTENT = {
   brand: {name:'DOTRANSARL',title:'DOTRANSARL — Transit, douane & logistique',description:'Accompagnement en douane et transit, aconage, import-export, logistique et transport. Une coordination claire à chaque étape.',kicker:'DOTRANSARL — TRANSIT · DOUANE · LOGISTIQUE',copyright:'© 2026 — DOTRANSARL',signature:'LE BON RELAIS, AU BON MOMENT.',socials:[]},
   nav: {proof:'NOS SERVICES',universes:'NOTRE MÉTHODE',cta:'DEMANDER UNE COTATION'},
-  hook: {line1:'Vos flux avancent,',line2a:'nous faisons',line2b:'le lien.',image:'images/port-logistique.jpg',imageAlt:'Vue documentaire d’un port de commerce en activité.',floaters:['images/port-logistique.jpg','images/equipe-transit.jpg','images/conteneurs-navire.jpg','images/port-logistique.jpg','images/equipe-transit.jpg','images/conteneurs-navire.jpg','images/equipe-transit.jpg','images/port-logistique.jpg','images/conteneurs-navire.jpg','images/equipe-transit.jpg']},
+  hook: {line1:'Vos flux avancent,',line2a:'nous faisons',line2b:'le lien.'},
   positioning:'Transit, douane et logistique coordonnés.',
   manifesto:{text:'Un dossier, une marchandise, plusieurs interlocuteurs. DOTRANSARL vous accompagne dans la coordination des formalités et des opérations, avec une information claire à chaque étape. Le cap : [[flux maîtrisés]].'},
   proof:{layout:'masonry',kicker:'NOS DOMAINES D’INTERVENTION',title:'La chaîne, en mouvement.',sub:'Des prestations coordonnées autour de vos opérations de commerce et de transport.',meta:'DOUANE · ACONAGE · IMPORT-EXPORT · LOGISTIQUE',projects:[
-    {img:'images/equipe-transit.jpg',title:'Douane & transit',meta:'FORMALITÉS · SUIVI DE DOSSIER'},
-    {img:'images/port-logistique.jpg',title:'Aconage',meta:'OPÉRATIONS PORTUAIRES'},
-    {img:'images/conteneurs-navire.jpg',title:'Import & export',meta:'COORDINATION DES FLUX'},
-    {img:'images/port-logistique.jpg',title:'Logistique',meta:'ORGANISATION · ENTREPOSAGE'},
-    {img:'images/equipe-transit.jpg',title:'Prestations de transit',meta:'ACCOMPAGNEMENT OPÉRATIONNEL'},
-    {img:'images/conteneurs-navire.jpg',title:'Transport',meta:'SOLUTIONS À ÉTUDIER'},
-    {img:'images/equipe-transit.jpg',title:'Suivi documentaire',meta:'ÉCHANGES · PIÈCES · ÉTAPES'},
-    {img:'images/port-logistique.jpg',title:'Coordination de bout en bout',meta:'SELON VOTRE BESOIN'}]},
+    {img:'images/dossier-douane.jpg',title:'Douane & transit',meta:'FORMALITÉS · SUIVI DE DOSSIER'},
+    {img:'images/manutention-portuaire.jpg',title:'Aconage & opérations portuaires',meta:'MANUTENTION · COORDINATION'},
+    {img:'images/transport-routier.jpg',title:'Import, export & transport',meta:'ORGANISATION DES FLUX'}]},
   motto:{kicker:'TROIS REPÈRES POUR VOS OPÉRATIONS',words:[{word:'Anticiper',hint:'Clarifier les pièces et les étapes.'},{word:'Coordonner',hint:'Faire circuler les bonnes informations.'},{word:'Suivre',hint:'Garder une vision sur l’avancement.'}]},
-  universes:{introA:'Un',introB:'flux,',introC:'bien coordonné.',cta:'Décrire mon opération →',image:'images/conteneurs-navire.jpg',items:[
+  universes:{introA:'Un',introB:'flux,',introC:'bien coordonné.',cta:'Décrire mon opération →',image:'images/coordination-equipe.jpg',items:[
     {name:'Cadrer le besoin',meta:'ÉTAPE — 01',desc:'Nous recueillons la nature de la marchandise, son origine, sa destination et les échéances envisagées.'},
     {name:'Préparer les opérations',meta:'ÉTAPE — 02',desc:'Les formalités et les services nécessaires sont étudiés selon le dossier, les règles applicables et les partenaires disponibles.'},
     {name:'Coordonner et informer',meta:'ÉTAPE — 03',desc:'Les étapes sont suivies avec vous. Les responsabilités, délais et coûts sont confirmés dans la cotation et les documents convenus.'}]},
-  testimonial:{kicker:'EXEMPLE ÉDITORIAL · À VALIDER',figure:'',unit:'',quote:'Un interlocuteur clair facilite la coordination : on sait quelles pièces préparer et quelle étape vient ensuite.',author:'TÉMOIGNAGE EXEMPLE — À REMPLACER PAR UN AVIS CLIENT VÉRIFIÉ'},
+  testimonial:{kicker:'NOTRE APPROCHE',figure:'',unit:'',quote:'Chaque opération mérite un périmètre clair, des informations utiles et un suivi adapté.',author:'DOUANE · TRANSIT · LOGISTIQUE'},
   objections:{items:['Pas de dossier sans repères.','Pas d’étape sans information.','Pas de cotation sans détails.'],finale:'Vos opérations,',pill:'mieux suivies.'},
   contact:{kicker:'PARLONS DE VOTRE OPÉRATION',email:'',reassurance:'DOUANE, TRANSIT, ACONAGE OU TRANSPORT ? PRÉCISEZ VOTRE BESOIN POUR PRÉPARER UNE COTATION'},
-  trail:['images/port-logistique.jpg','images/equipe-transit.jpg','images/conteneurs-navire.jpg','images/equipe-transit.jpg','images/port-logistique.jpg','images/conteneurs-navire.jpg','images/equipe-transit.jpg','images/port-logistique.jpg','images/conteneurs-navire.jpg','images/equipe-transit.jpg','images/port-logistique.jpg','images/conteneurs-navire.jpg','images/equipe-transit.jpg','images/port-logistique.jpg','images/conteneurs-navire.jpg','images/equipe-transit.jpg','images/port-logistique.jpg','images/conteneurs-navire.jpg','images/equipe-transit.jpg','images/port-logistique.jpg']
+  trail:[]
 };
 
 /* ═══════════════════════════════════════════════════════════
@@ -81,13 +76,10 @@ window.SITE_CONTENT = {
       `<figure class="card${f.size ? ' b-' + f.size : ''}"><div class="card-img"><img src="${f.illu}" alt="${f.title}"></div><figcaption>${f.title}<span class="mono">${f.meta}</span></figcaption></figure>`
     ).join('');
   } else if (grid) {
-    grid.className = 'coll-grid';
-    const SPEEDS = [-0.05, 0.06, -0.028, 0.085];
-    grid.innerHTML = SPEEDS.map((s, ci) =>
-      `<div class="col" data-pspeed="${s}">` +
-      C.proof.projects.slice(ci * 2, ci * 2 + 2).map((p) =>
-        `<figure class="card"><div class="card-img"><img src="${p.img}" alt="${p.title} — ${p.meta}"></div><figcaption>${p.title}<span class="mono">${p.meta}</span></figcaption></figure>`
-      ).join('') + '</div>'
+    grid.className = 'coll-grid unique-gallery';
+    const speeds = [-0.035, 0.045, -0.025];
+    grid.innerHTML = C.proof.projects.map((p, i) =>
+      `<div class="col" data-pspeed="${speeds[i] || 0}"><figure class="card"><div class="card-img"><img src="${p.img}" alt="${p.title} — ${p.meta}"></div><figcaption>${p.title}<span class="mono">${p.meta}</span></figcaption></figure></div>`
     ).join('');
   }
 
@@ -126,7 +118,6 @@ window.SITE_CONTENT = {
   if (fs4) {
     fs4.innerHTML = `${C.objections.finale} <span class="pill" id="pillPhrase">${C.objections.pill}<svg class="pill-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="pillPath" d="M50,6 C88,4 98,22 97,50 C96,82 76,96 49,95 C16,94 3,76 4,48 C5,18 20,7 50,6 Z"/></svg></span>`;
   }
-  $$('#trail img').forEach((img, i) => { img.src = C.trail[i % C.trail.length]; });
 
   // 10 · conversion
   set('.footer-kicker', C.contact.kicker);

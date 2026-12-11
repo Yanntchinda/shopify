@@ -244,8 +244,9 @@
   }
 
   /* ─── SCÈNE 1 · HERO ─── */
-  const grow1 = makeGrow($('#grow1'));
-  const grow1Img = $('#grow1 img');
+  const legacyHero = $('#grow1');
+  const grow1 = legacyHero ? makeGrow(legacyHero) : null;
+  const grow1Img = legacyHero ? $('#grow1 img') : null;
   const floaters = $$('.floaters .fl');
   let flDirs = [];
   const heroLine1 = $('#heroLine1');
@@ -263,7 +264,7 @@
     });
   }
 
-  addScene('.s-hero', (p) => {
+  if (legacyHero) addScene('.s-hero', (p) => {
     /* on TRAVERSE le nuage : les visuels naissent petits et resserrés au
        centre, s'ouvrent vers leur place en grandissant, puis dérivent vers
        les bords. Une partie n'arrive qu'en cours de route. Il en reste donc
@@ -506,7 +507,7 @@
   let trailIdx = 0, trailZ = 10, trailAcc = 0, trailX = null, trailY = null;
 
   addEventListener('mousemove', (e) => {
-    if (staticMode || !sceneFinal) return;
+    if (staticMode || !sceneFinal || !trailImgs.length) return;
     if (current + vh < sceneFinal.start || current > sceneFinal.start + sceneFinal.len + vh) {
       trailX = trailY = null;
       return;
@@ -544,8 +545,8 @@
     vh = innerHeight; vw = innerWidth;
     if (!staticMode) {
       measureScenes();
-      grow1.measure(); grow2.measure();
-      measureFloaters();
+      if (grow1) { grow1.measure(); measureFloaters(); }
+      grow2.measure();
       measureMotto();
       measureArrivals();
     }

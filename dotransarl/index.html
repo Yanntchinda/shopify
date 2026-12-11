@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="slider.css">
 </head>
 <body>
 
@@ -23,41 +24,22 @@
   <!-- ══════════ CONTENU ══════════ -->
   <main class="smooth" id="smooth">
 
-    <!-- ─── SCÈNE 1 · PASTEBOARD → ZOOM TEXTE → SÉRIE EN LUMIÈRE ─── -->
-    <section class="scene s-hero" id="hero" data-pin="5">
-      <div class="pin">
-
-        <div class="floaters" aria-hidden="true">
-          <figure class="fl" style="--x:-4%;  --y:13%; --w:196px" data-d="0.55"><img src="images/port-logistique.jpg" alt=""></figure>
-          <figure class="fl" style="--x:21%;   --y:3%; --w:142px" data-d="0.90"><img src="images/equipe-transit.jpg" alt=""></figure>
-          <figure class="fl" style="--x:40%;  --y:-8%; --w:232px" data-d="0.40"><img src="images/conteneurs-navire.jpg" alt=""></figure>
-          <figure class="fl" style="--x:63%;  --y:7%; --w:126px" data-d="0.75"><img src="images/equipe-transit.jpg" alt=""></figure>
-          <figure class="fl" style="--x:85%;  --y:1%; --w:208px" data-d="1.00"><img src="images/port-logistique.jpg" alt=""></figure>
-          <figure class="fl" style="--x:-2%;  --y:45%; --w:116px" data-d="0.50"><img src="images/conteneurs-navire.jpg" alt=""></figure>
-          <figure class="fl" style="--x:94%;  --y:37%; --w:172px" data-d="0.70"><img src="images/equipe-transit.jpg" alt=""></figure>
-          <figure class="fl" style="--x:13%;  --y:71%; --w:248px" data-d="0.35"><img src="images/port-logistique.jpg" alt=""></figure>
-          <figure class="fl" style="--x:44%;  --y:81%; --w:134px" data-d="0.85"><img src="images/equipe-transit.jpg" alt=""></figure>
-          <figure class="fl" style="--x:73%;  --y:64%; --w:188px" data-d="0.60"><img src="images/conteneurs-navire.jpg" alt=""></figure>
-        </div>
-
-        <div class="hero-copy">
-          <p class="hero-kicker mono" id="heroKicker">DOTRANSARL — TRANSIT · DOUANE · LOGISTIQUE</p>
-          <h1 class="hero-title">
-            <span class="hero-line1" id="heroLine1">Vos opérations avancent,</span>
-            <span class="hero-line2" id="heroLine2">
-              <span class="hl">avec une équipe</span>
-              <span class="grow" id="grow1"><img src="images/port-logistique.jpg" alt="Vue d’un port logistique en activité"></span>
-              <span class="hl">à vos côtés.</span>
-            </span>
-          </h1>
-        </div>
-
-        <!-- calque plein écran : titre blanc sur l'image -->
-        <div class="spot" id="spot" aria-hidden="true">
-          <h2 class="spot-intro" id="spotIntro"><span>Douane,</span> <span>transit,</span> <span>logistique</span> <span>—</span> <span>pour vos flux.</span></h2>
-        </div>
-
+    <!-- ─── HERO · SLIDER DE PRÉSENTATION ─── -->
+    <section class="hero-slider" id="hero" role="region" aria-roledescription="carrousel" aria-label="Présentation DOTRANSARL">
+      <div class="hero-scroll-track" aria-hidden="true"><span></span></div>
+      <div class="hero-slides" aria-live="polite">
+        <article class="hero-slide is-active" aria-hidden="false" style="--slide-image:url('images/port-logistique.jpg')">
+          <div class="hero-slide-content"><p class="mono">DOTRANSARL · DOUANE &amp; TRANSIT</p><h1>Vos opérations avancent,<br><em>avec une équipe à vos côtés.</em></h1><a class="hero-slide-cta" href="services.html">Découvrir nos services <span>↗</span></a></div>
+        </article>
+        <article class="hero-slide" aria-hidden="true" style="--slide-image:url('images/conteneurs-navire.jpg')">
+          <div class="hero-slide-content"><p class="mono">IMPORT · EXPORT · ACONAGE</p><h2>Des flux coordonnés,<br><em>à chaque étape.</em></h2><a class="hero-slide-cta" href="services.html">Voir les prestations <span>↗</span></a></div>
+        </article>
+        <article class="hero-slide" aria-hidden="true" style="--slide-image:url('images/equipe-transit.jpg')">
+          <div class="hero-slide-content"><p class="mono">LOGISTIQUE · TRANSPORT</p><h2>Préparons votre<br><em>prochaine opération.</em></h2><a class="hero-slide-cta" href="cotation.html">Demander une cotation <span>↗</span></a></div>
+        </article>
       </div>
+      <div class="slider-controls" aria-label="Commandes du slider"><button type="button" data-prev aria-label="Diapositive précédente">←</button><div class="slider-dots"><button type="button" data-slide="0" aria-label="Afficher la diapositive 1"></button><button type="button" data-slide="1" aria-label="Afficher la diapositive 2"></button><button type="button" data-slide="2" aria-label="Afficher la diapositive 3"></button></div><span class="slider-count mono" aria-live="off">01 / 03</span><button type="button" data-next aria-label="Diapositive suivante">→</button></div>
+      <a class="slider-scroll mono" href="#manifeste">DÉFILER POUR DÉCOUVRIR <span>↓</span></a>
     </section>
 
     <!-- ─── SCÈNE 2 · MANIFESTE (remplissage caractère par caractère) ─── -->
@@ -99,7 +81,7 @@
         <div class="night-line" id="nightLine">
           <span class="hl nw" id="nw1">Un</span>
           <span class="hl nw" id="nw2">projet,</span>
-          <span class="grow" id="grow2"><img src="images/conteneurs-navire.jpg" alt="Navire porte-conteneurs en activité"></span>
+          <span class="grow" id="grow2"><img src="images/coordination-equipe.jpg" alt="Équipe logistique coordonnant une opération de transport"></span>
           <span class="hl nw" id="nw3">bien coordonné.</span>
         </div>
 
@@ -149,28 +131,19 @@
           <span class="fs" id="fs4">Vos flux, <span class="pill" id="pillPhrase">mieux suivis.<svg class="pill-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="pillPath" d="M50,6 C88,4 98,22 97,50 C96,82 76,96 49,95 C16,94 3,76 4,48 C5,18 20,7 50,6 Z"/></svg></span></span>
         </p>
 
-        <!-- réserve d'images pour la traînée sous la souris -->
-        <div class="trail" id="trail" aria-hidden="true">
-          <img src="images/port-logistique.jpg"   style="--tw:150px" alt="">
-          <img src="images/equipe-transit.jpg"   style="--tw:190px" alt="">
-          <img src="images/conteneurs-navire.jpg"  style="--tw:120px" alt="">
-          <img src="images/port-logistique.jpg"  style="--tw:200px" alt="">
-          <img src="images/equipe-transit.jpg" style="--tw:96px"  alt="">
-          <img src="images/conteneurs-navire.jpg"  style="--tw:170px" alt="">
-          <img src="images/port-logistique.jpg"  style="--tw:34px"  alt="">
-          <img src="images/equipe-transit.jpg"  style="--tw:140px" alt="">
-          <img src="images/conteneurs-navire.jpg"  style="--tw:200px" alt="">
-          <img src="images/port-logistique.jpg" style="--tw:110px" alt="">
-          <img src="images/equipe-transit.jpg"  style="--tw:28px"  alt="">
-          <img src="images/conteneurs-navire.jpg"  style="--tw:160px" alt="">
-          <img src="images/port-logistique.jpg"  style="--tw:130px" alt="">
-          <img src="images/equipe-transit.jpg"  style="--tw:180px" alt="">
-          <img src="images/conteneurs-navire.jpg"  style="--tw:40px"  alt="">
-          <img src="images/port-logistique.jpg"  style="--tw:150px" alt="">
-          <img src="images/equipe-transit.jpg"  style="--tw:120px" alt="">
-          <img src="images/conteneurs-navire.jpg"  style="--tw:200px" alt="">
-          <img src="images/port-logistique.jpg" style="--tw:100px" alt="">
-          <img src="images/equipe-transit.jpg"  style="--tw:170px" alt="">
+      </div>
+    </section>
+
+    <!-- ─── AVIS CLIENTS · MINI-CADRES DÉFILANTS ─── -->
+    <section class="home-review-slider" aria-label="Repères de service DOTRANSARL">
+      <div class="home-review-window">
+        <div class="home-review-track">
+          <article class="home-review-card"><img src="images/avatar-avis-01.jpg" alt="Portrait illustratif" width="44" height="44"><blockquote>Préparation des pièces du dossier.</blockquote></article>
+          <article class="home-review-card"><img src="images/avatar-avis-02.jpg" alt="Portrait illustratif" width="44" height="44"><blockquote>Coordination des étapes de transit.</blockquote></article>
+          <article class="home-review-card"><img src="images/avatar-avis-03.jpg" alt="Portrait illustratif" width="44" height="44"><blockquote>Clarification du périmètre des prestations.</blockquote></article>
+          <article class="home-review-card" aria-hidden="true"><img src="images/avatar-avis-04.jpg" alt="" width="44" height="44"><blockquote>Préparation des pièces du dossier.</blockquote></article>
+          <article class="home-review-card" aria-hidden="true"><img src="images/avatar-avis-05.jpg" alt="" width="44" height="44"><blockquote>Coordination des étapes de transit.</blockquote></article>
+          <article class="home-review-card" aria-hidden="true"><img src="images/avatar-avis-06.jpg" alt="" width="44" height="44"><blockquote>Clarification du périmètre des prestations.</blockquote></article>
         </div>
       </div>
     </section>
@@ -181,6 +154,7 @@
       <a class="footer-mail reveal" href="cotation.html"><span class="footer-mail-text"></span></a>
       <p class="footer-reassurance mono ash reveal">DOUANE · ACONAGE · IMPORT-EXPORT · LOGISTIQUE · TRANSPORT</p>
       <h2 class="footer-name" id="footerName" aria-label="DOTRANSARL">DOTRANSARL</h2>
+      <div class="footer-contacts" aria-label="Coordonnées DOTRANSARL"><a href="tel:+237675785799">+237 675 785 799</a><span>/</span><a href="tel:+237691350786">691 350 786</a><a class="footer-contact-email" href="mailto:sarldotrans@gmail.com">sarldotrans@gmail.com</a></div>
       <div class="footer-bottom">
         <p class="mono ash">© 2026 — DOTRANSARL</p>
         <p class="mono"><a href="services.html">SERVICES ↗</a>&nbsp;&nbsp;&nbsp;<a href="avis.html">AVIS ↗</a>&nbsp;&nbsp;&nbsp;<a href="faq.html">FAQ ↗</a></p>
@@ -196,12 +170,13 @@
     <a class="dock-wordmark" href="#hero" data-nav>DOTRANSARL</a>
     <nav class="dock-nav" aria-label="Navigation principale">
       <a class="dock-link mono" href="services.html">NOS SERVICES</a>
-      <a class="dock-link mono" href="index.html#explorer">NOTRE MÉTHODE</a>
+      <a class="dock-link mono" href="methode.html">NOTRE MÉTHODE</a>
     </nav>
     <a class="dock-cta mono" href="cotation.html">COTATION</a>
   </header>
 
   <script src="content.js"></script>
   <script src="app.js"></script>
+  <script src="slider.js"></script>
 </body>
 </html>
