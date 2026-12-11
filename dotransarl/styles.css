@@ -875,7 +875,7 @@ html[data-theme="dark"]{--bone:#0b2340;--ink:#f5f8fc;--ash:#a9bed0;--white:#173e
 @media(max-width:600px){.home-service-links{align-items:stretch;flex-direction:column}.home-service-links a{text-align:center}}
 .reveal-on-scroll{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .7s cubic-bezier(.19,1,.22,1)}.reveal-on-scroll.is-visible{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){.reveal-on-scroll{opacity:1;transform:none;transition:none}}
 .footer-contacts{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:26px auto;color:var(--ash);font:10px var(--mono);letter-spacing:.035em}.footer-contacts a{color:inherit;text-decoration:none}.footer-contacts a:hover{color:var(--lime)}.footer-contact-email{margin-left:12px}
-.unique-gallery{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:start}
+.unique-gallery{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:start}
 .unique-gallery .col:nth-child(n){margin-top:0}
 @media(max-width:700px){.unique-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .footer .footer-contacts{font-size:clamp(13px,1.25vw,17px);gap:clamp(8px,1vw,14px);line-height:1.5}

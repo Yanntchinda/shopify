@@ -6,8 +6,9 @@ window.SITE_CONTENT = {
   manifesto:{text:'Un dossier, une marchandise, plusieurs interlocuteurs. DOTRANSARL vous accompagne dans la coordination des formalités et des opérations, avec une information claire à chaque étape. Le cap : [[flux maîtrisés]].'},
   proof:{layout:'masonry',kicker:'NOS DOMAINES D’INTERVENTION',title:'La chaîne, en mouvement.',sub:'Des prestations coordonnées autour de vos opérations de commerce et de transport.',meta:'DOUANE · ACONAGE · IMPORT-EXPORT · LOGISTIQUE',projects:[
     {img:'images/dossier-douane.jpg',title:'Douane & transit',meta:'FORMALITÉS · SUIVI DE DOSSIER'},
-    {img:'images/manutention-portuaire.jpg',title:'Aconage & opérations portuaires',meta:'MANUTENTION · COORDINATION'},
-    {img:'images/transport-routier.jpg',title:'Import, export & transport',meta:'ORGANISATION DES FLUX'}]},
+    {img:'images/manutention-portuaire.jpg',title:'Aconage',meta:'OPÉRATIONS PORTUAIRES · MANUTENTION'},
+    {img:'images/flux-import-export.jpg',title:'Import & export',meta:'ORGANISATION DES FLUX'},
+    {img:'images/transport-routier.jpg',title:'Logistique & transport',meta:'ACHEMINEMENT · COORDINATION'}]},
   motto:{kicker:'TROIS REPÈRES POUR VOS OPÉRATIONS',words:[{word:'Anticiper',hint:'Clarifier les pièces et les étapes.'},{word:'Coordonner',hint:'Faire circuler les bonnes informations.'},{word:'Suivre',hint:'Garder une vision sur l’avancement.'}]},
   universes:{introA:'Un',introB:'flux,',introC:'bien coordonné.',cta:'Décrire mon opération →',image:'images/coordination-equipe.jpg',items:[
     {name:'Cadrer le besoin',meta:'ÉTAPE — 01',desc:'Nous recueillons la nature de la marchandise, son origine, sa destination et les échéances envisagées.'},
@@ -77,7 +78,7 @@ window.SITE_CONTENT = {
     ).join('');
   } else if (grid) {
     grid.className = 'coll-grid unique-gallery';
-    const speeds = [-0.035, 0.045, -0.025];
+    const speeds = [-0.035, 0.045, -0.025, 0.035];
     grid.innerHTML = C.proof.projects.map((p, i) =>
       `<div class="col" data-pspeed="${speeds[i] || 0}"><figure class="card"><div class="card-img"><img src="${p.img}" alt="${p.title} — ${p.meta}"></div><figcaption>${p.title}<span class="mono">${p.meta}</span></figcaption></figure></div>`
     ).join('');
